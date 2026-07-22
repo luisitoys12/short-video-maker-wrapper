@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  short-video-maker:
+    image: gyoridavid/short-video-maker:latest-tiny
+    container_name: short-video-maker
+    restart: unless-stopped
+    ports:
+      - "3123:3123"
+    env_file:
+      - .env
+    # Si quieres guardar videos en carpeta local descomenta:
+    #volumes:
+    #  - ./videos:/app/videos
